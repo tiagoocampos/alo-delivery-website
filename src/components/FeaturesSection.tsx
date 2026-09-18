@@ -33,7 +33,7 @@ export function FeaturesSection() {
             <div className="mock-cover"></div>
             <div className="mock-cats">
               <b>Todos</b>
-              <span>Burguers</span>
+              <span>Hambúrgueres</span>
               <span>Combos</span>
             </div>
             <div className="mock-food">
@@ -88,23 +88,23 @@ export function FeaturesSection() {
         <Reveal as="article" className="feature-card feature-wide">
           <div>
             <span className="feature-number">04</span>
-            <h3>Marketing para vender mais</h3>
-            <p>Cupons, promoções, combos e campanhas para transformar visitantes em clientes recorrentes.</p>
+            <h3>Pagamento Pix sem complicação</h3>
+            <p>No checkout, a chave Pix da loja aparece na hora certa — o cliente copia, paga e acompanha a confirmação.</p>
             <div className="chips">
-              <span>🔥 Promoção</span>
-              <span>🎟️ Cupom</span>
-              <span>🎁 Combo</span>
-              <span>💙 Fidelidade</span>
+              <span>🔑 Chave Pix</span>
+              <span>🛵 Na entrega</span>
+              <span>🔔 Status automático</span>
+              <span>📲 App instalável</span>
             </div>
           </div>
           <div className="campaign-preview">
-            <small>CAMPANHA ATIVA</small>
-            <strong>10% OFF</strong>
-            <span>para clientes que não compram há 30 dias</span>
+            <small>PIX NO CHECKOUT</small>
+            <strong>R$ 74,90</strong>
+            <span>chave Pix da loja exibida direto na tela de pagamento</span>
             <div className="campaign-bar">
               <i></i>
             </div>
-            <b>64 clientes alcançados</b>
+            <b>Aguardando confirmação da loja</b>
           </div>
         </Reveal>
       </div>

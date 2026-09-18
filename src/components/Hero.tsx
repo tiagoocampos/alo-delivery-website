@@ -85,7 +85,7 @@ export function Hero() {
                   ♙ <span>Clientes</span>
                 </div>
                 <div className="side-item">
-                  ◌ <span>Marketing</span>
+                  ✎ <span>Personalização</span>
                 </div>
               </aside>
 
@@ -135,7 +135,7 @@ export function Hero() {
                       <span className="order-number">#1047</span>
                       <div>
                         <strong>Mariana Costa</strong>
-                        <small>3 itens · Cartão</small>
+                        <small>3 itens · Na entrega</small>
                       </div>
                       <b>R$ 92,50</b>
                       <em className="ready">Saiu</em>
@@ -201,7 +201,7 @@ export function Hero() {
               </div>
               <div className="phone-search">⌕ &nbsp; Buscar no cardápio</div>
               <div className="phone-tabs">
-                <b>Mais pedidos</b>
+                <b>Todos</b>
                 <span>Hambúrgueres</span>
                 <span>Combos</span>
               </div>
