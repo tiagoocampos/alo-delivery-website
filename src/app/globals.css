@@ -678,31 +678,45 @@ select {
   margin: 9px;
   border-radius: 13px;
   background: linear-gradient(120deg, #0d55bd, #2883f1);
-  height: 112px;
-  color: #fff;
-  padding: 15px;
-  display: flex;
-  justify-content: space-between;
+  height: 82px;
+  position: relative;
   overflow: hidden
 }
 
-.store-banner small {
-  font-size: 6px;
-  font-weight: 800;
-  opacity: .8
+.store-banner:after {
+  content: "🍔";
+  font-size: 64px;
+  position: absolute;
+  right: 12px;
+  bottom: -12px;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 8px 8px #0003)
 }
 
-.store-banner strong {
-  display: block;
-  font: 800 17px/1.08 var(--font-heading);
-  margin-top: 6px
+.store-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 12px 2px;
+  font-size: 6.5px;
+  color: #8993a0
 }
 
-.burger {
-  font-size: 70px;
-  align-self: center;
-  filter: drop-shadow(0 8px 8px #0003);
-  transform: rotate(-7deg)
+.status-open {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #189a56;
+  font-weight: 800
+}
+
+.status-open i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #23c77a;
+  display: inline-block
 }
 
 .phone-search {
@@ -715,20 +729,90 @@ select {
   font-size: 7px
 }
 
-.phone-tabs {
+.phone-head-store {
   display: flex;
-  gap: 12px;
-  padding: 7px 10px;
-  white-space: nowrap;
-  overflow: hidden;
-  font-size: 7px;
-  color: #7a8390
+  align-items: center;
+  gap: 5px
 }
 
-.phone-tabs b {
-  color: var(--blue);
-  border-bottom: 2px solid var(--blue);
-  padding-bottom: 5px
+.phone-head-avatar {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 9px
+}
+
+.phone-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px
+}
+
+.store-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 9px 0
+}
+
+.category-card {
+  position: relative;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff
+}
+
+.category-card.cat-burger {
+  background: linear-gradient(135deg, #0d55bd, #2883f1)
+}
+
+.category-card.cat-pizza {
+  background: linear-gradient(135deg, #123b73, #1e6fe8)
+}
+
+.category-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32px;
+  opacity: .25
+}
+
+.category-info {
+  position: relative;
+  z-index: 1
+}
+
+.category-info strong {
+  display: block;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: .4px
+}
+
+.category-info small {
+  display: block;
+  font-size: 6px;
+  opacity: .85;
+  margin-top: 2px
+}
+
+.menu-section-title {
+  padding: 10px 9px 2px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  color: #1c2530
 }
 
 .phone-product {
@@ -737,9 +821,13 @@ select {
   background: #fff;
   border-radius: 10px;
   display: flex;
-  justify-content: space-between;
   gap: 8px;
   border: 1px solid #e8ebef
+}
+
+.phone-product > div:not(.product-photo) {
+  flex: 1;
+  min-width: 0
 }
 
 .phone-product strong,
@@ -754,6 +842,41 @@ select {
   font-size: 6px;
   line-height: 1.3;
   margin: 3px 0
+}
+
+.product-photo {
+  position: relative;
+  flex: none
+}
+
+.badge-tag {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  background: #fff;
+  color: #1c2530;
+  font-size: 5px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 5px;
+  box-shadow: 0 2px 6px #0002;
+  white-space: nowrap
+}
+
+.add-btn {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-style: normal;
+  box-shadow: 0 3px 6px #1769e055
 }
 
 .food-img {
@@ -1069,19 +1192,6 @@ select {
   transform: rotate(-8deg)
 }
 
-.mock-cats {
-  display: flex;
-  gap: 8px;
-  overflow: hidden;
-  padding: 12px 2px;
-  font-size: 7px;
-  white-space: nowrap
-}
-
-.mock-cats b {
-  color: var(--blue)
-}
-
 .mock-food {
   display: flex;
   align-items: center;
@@ -1092,12 +1202,9 @@ select {
   margin-top: 6px
 }
 
-.mock-food > span {
-  font-size: 25px
-}
-
-.mock-food div {
-  flex: 1
+.mock-food > div:not(.product-photo) {
+  flex: 1;
+  min-width: 0
 }
 
 .mock-food b,
@@ -1113,18 +1220,6 @@ select {
   font-size: 7px;
   color: #8c95a1;
   margin-top: 2px
-}
-
-.mock-food i {
-  font-style: normal;
-  width: 22px;
-  height: 22px;
-  border-radius: 7px;
-  background: var(--blue);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-size: 13px
 }
 
 .feature-symbol {
@@ -1982,18 +2077,19 @@ footer {
   }
 
   .store-banner {
-    height: 85px;
+    height: 62px;
     margin: 6px;
     padding: 10px;
     border-radius: 10px
   }
 
-  .store-banner strong {
-    font-size: 12px
+  .store-banner:after {
+    font-size: 46px
   }
 
-  .burger {
-    font-size: 48px
+  .store-status {
+    font-size: 5.5px;
+    padding: 5px 8px 0
   }
 
   .phone-search {
@@ -2002,9 +2098,22 @@ footer {
     font-size: 6px
   }
 
-  .phone-tabs {
-    font-size: 5px;
-    gap: 8px
+  .store-categories {
+    padding: 3px 6px 0;
+    gap: 4px
+  }
+
+  .category-card {
+    height: 32px
+  }
+
+  .category-icon {
+    font-size: 22px
+  }
+
+  .menu-section-title {
+    font-size: 7px;
+    padding: 7px 6px 1px
   }
 
   .phone-product {

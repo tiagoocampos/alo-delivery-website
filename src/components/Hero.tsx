@@ -73,7 +73,7 @@ export function Hero() {
             <div className="dashboard-body">
               <aside className="dashboard-sidebar">
                 <div className="side-item active">
-                  ⌂ <span>Visão geral</span>
+                  ⌂ <span>Dashboard</span>
                 </div>
                 <div className="side-item">
                   ▣ <span>Pedidos</span>
@@ -184,45 +184,63 @@ export function Hero() {
             <div className="phone-notch"></div>
             <div className="phone-content">
               <div className="phone-head">
-                <span>←</span>
-                <strong>Minha loja</strong>
-                <span>🛒</span>
-              </div>
-              <div className="store-banner">
-                <div>
-                  <small>ABERTO AGORA</small>
-                  <strong>
-                    Seu sabor,
-                    <br />
-                    do seu jeito.
-                  </strong>
+                <span>☰</span>
+                <div className="phone-head-store">
+                  <span className="phone-head-avatar">🍔</span>
+                  <strong>Alô Burger</strong>
                 </div>
-                <div className="burger">🍔</div>
+                <div className="phone-head-actions">
+                  <span>☀</span>
+                  <span>🛒</span>
+                </div>
               </div>
+
+              <div className="store-banner"></div>
+
+              <div className="store-status">
+                <span className="status-open">
+                  <i></i> Aberto agora
+                </span>
+                <span>· Abre às 08:00</span>
+                <span>· Entrega grátis</span>
+              </div>
+
               <div className="phone-search">⌕ &nbsp; Buscar no cardápio</div>
-              <div className="phone-tabs">
-                <b>Todos</b>
-                <span>Hambúrgueres</span>
-                <span>Combos</span>
-              </div>
-              <div className="phone-product">
-                <div>
-                  <strong>Classic Burger</strong>
-                  <small>Blend 180g, cheddar e molho especial</small>
-                  <b>R$ 29,90</b>
+
+              <div className="store-categories">
+                <div className="category-card cat-burger">
+                  <span className="category-icon">🍔</span>
+                  <div className="category-info">
+                    <strong>Hambúrgueres</strong>
+                    <small>2 itens</small>
+                  </div>
                 </div>
-                <div className="food-img">🍔</div>
-              </div>
-              <div className="phone-product">
-                <div>
-                  <strong>Combo da Casa</strong>
-                  <small>Burger + fritas + refrigerante</small>
-                  <b>R$ 42,90</b>
+                <div className="category-card cat-pizza">
+                  <span className="category-icon">🍕</span>
+                  <div className="category-info">
+                    <strong>Pizzas</strong>
+                    <small>1 item</small>
+                  </div>
                 </div>
-                <div className="food-img fries">🍟</div>
               </div>
+
+              <div className="menu-section-title">MAIS PEDIDOS</div>
+
+              <div className="phone-product">
+                <div className="product-photo">
+                  <div className="food-img">🍔</div>
+                  <span className="badge-tag">Mais pedido</span>
+                  <i className="add-btn">+</i>
+                </div>
+                <div>
+                  <strong>Duplo Cheddar</strong>
+                  <small>Dois blends, dobro de cheddar e molho especial</small>
+                  <b>R$ 32,90</b>
+                </div>
+              </div>
+
               <div className="phone-cart">
-                🛒 &nbsp; 2 itens <strong>R$ 72,80 →</strong>
+                🛒 &nbsp; 2 itens <strong>R$ 65,80 →</strong>
               </div>
             </div>
           </div>

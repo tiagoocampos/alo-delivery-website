@@ -31,26 +31,50 @@ export function FeaturesSection() {
               <small>🛒 2</small>
             </div>
             <div className="mock-cover"></div>
-            <div className="mock-cats">
-              <b>Todos</b>
-              <span>Hambúrgueres</span>
-              <span>Combos</span>
+            <div className="store-status">
+              <span className="status-open">
+                <i></i> Aberto agora
+              </span>
+              <span>· Abre às 08:00</span>
+              <span>· Entrega grátis</span>
             </div>
+            <div className="store-categories">
+              <div className="category-card cat-burger">
+                <span className="category-icon">🍔</span>
+                <div className="category-info">
+                  <strong>Hambúrgueres</strong>
+                  <small>2 itens</small>
+                </div>
+              </div>
+              <div className="category-card cat-pizza">
+                <span className="category-icon">🍕</span>
+                <div className="category-info">
+                  <strong>Pizzas</strong>
+                  <small>1 item</small>
+                </div>
+              </div>
+            </div>
+            <div className="menu-section-title">MAIS PEDIDOS</div>
             <div className="mock-food">
-              <span>🍔</span>
+              <div className="product-photo">
+                <div className="food-img">🍔</div>
+                <span className="badge-tag">Mais pedido</span>
+                <i className="add-btn">+</i>
+              </div>
               <div>
                 <b>Alô Bacon</b>
                 <small>R$ 32,90</small>
               </div>
-              <i>+</i>
             </div>
             <div className="mock-food">
-              <span>🍟</span>
+              <div className="product-photo">
+                <div className="food-img fries">🍟</div>
+                <i className="add-btn">+</i>
+              </div>
               <div>
                 <b>Fritas Cheddar</b>
                 <small>R$ 19,90</small>
               </div>
-              <i>+</i>
             </div>
           </div>
         </Reveal>
