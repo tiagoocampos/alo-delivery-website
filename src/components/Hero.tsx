@@ -86,7 +86,7 @@ export function Hero() {
 
           <p className="hero-text">
             Cardápio digital com a cara da sua loja, pedidos chegando no painel em
-            segundos e PDV por mesa para o balcão. Seu cliente monta o pedido,
+            segundos, PDV por mesa e comanda na impressora térmica. Seu cliente monta o pedido,
             tira o que não quer e acompanha tudo pelo celular.
           </p>
 

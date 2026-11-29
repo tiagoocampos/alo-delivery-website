@@ -3,6 +3,8 @@
 
 import { useState } from "react";
 
+import { ThemeToggle } from "@/components/ThemeToggle";
+
 const NAV_LINKS = [
   { href: "#recursos", label: "Funcionalidades" },
   { href: "#segmentos", label: "Segmentos" },
@@ -17,11 +19,9 @@ export function Header() {
     <header className="site-header">
       <div className="container nav">
         <a className="brand" href="#inicio" aria-label="Alô Delivery">
-          <img
-            className="alo-delivery-logo"
-            src="/logo.png"
-            alt="Alô Delivery"
-          />
+          {/* Logo azul no claro; versão branca (arte oficial do painel) no escuro. */}
+          <img className="alo-delivery-logo logo-light" src="/logo.png" alt="Alô Delivery" />
+          <img className="alo-delivery-logo-white logo-dark" src="/logo-white.png" alt="Alô Delivery" />
         </a>
 
         <nav className="desktop-nav" aria-label="Navegação principal">
@@ -33,6 +33,7 @@ export function Header() {
         </nav>
 
         <div className="nav-actions">
+          <ThemeToggle className="theme-toggle-desktop" />
           <a
             className="nav-panel"
             href="https://alo-delivery-painel.vercel.app"
@@ -76,6 +77,11 @@ export function Header() {
         >
           Acessar painel
         </a>
+
+        <div className="mobile-theme">
+          <span>Tema</span>
+          <ThemeToggle />
+        </div>
 
         <a
           className="mobile-cta"

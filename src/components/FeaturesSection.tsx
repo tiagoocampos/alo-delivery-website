@@ -177,6 +177,40 @@ export function FeaturesSection() {
             <b>Nada é salvo antes da sua confirmação</b>
           </div>
         </Reveal>
+
+        <Reveal as="article" className="feature-card feature-new">
+          <span className="feature-number">05</span>
+          <span className="badge-new">Novo</span>
+          <div className="feature-symbol">🖨️</div>
+          <h3>Comanda na impressora térmica</h3>
+          <p>
+            A comanda sai quando você inicia o preparo, com botão para reimprimir. No PDV, imprime a conta da
+            mesa. Funciona no Edge ou Chrome, no computador.
+          </p>
+          <div className="ticket-mini" aria-hidden="true">
+            <b>COMANDA · ENTREGA</b>
+            <span>1x X-Salada</span>
+            <span className="ticket-sem">SEM cebola</span>
+            <span>1x Fritas</span>
+          </div>
+        </Reveal>
+
+        <Reveal as="article" className="feature-card feature-new">
+          <span className="feature-number">06</span>
+          <span className="badge-new">Novo</span>
+          <div className="feature-symbol">☎</div>
+          <h3>Pedido por telefone? Lance no painel</h3>
+          <p>
+            Pedidos de entrega ou retirada que chegam por telefone ou WhatsApp entram no painel com a mesma
+            montagem do cardápio: tirar ingredientes, adicionais e pizza.
+          </p>
+          <div className="chips">
+            <span>📞 Telefone</span>
+            <span>💬 WhatsApp</span>
+            <span>🛵 Entrega</span>
+            <span>🏃 Retirada</span>
+          </div>
+        </Reveal>
       </div>
 
       <ul className="container feature-mini-grid">

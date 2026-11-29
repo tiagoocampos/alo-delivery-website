@@ -1,33 +1,40 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { KeyboardEvent, ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 
+import { DemoModal } from "@/components/DemoModal";
+import { DemoScreen } from "@/components/DemoScreen";
+import { DemoTabs } from "@/components/DemoTabs";
 import { DEMO_STORES, demoStoreUrl, type DemoSlug } from "@/lib/site";
-
-// Sem onLoad nesse prazo, consideramos que a demonstração não abriu aqui.
-const LOAD_TIMEOUT_MS = 8000;
-
-type Status = "loading" | "ready" | "failed";
 
 type DemoPhoneProps = {
   // Cartaz leve (celular desenhado em CSS) mostrado antes do iframe carregar.
   poster: ReactNode;
 };
 
+const ExpandIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+  </svg>
+);
+
 export function DemoPhone({ poster }: DemoPhoneProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
 
   const [slug, setSlug] = useState<DemoSlug>(DEMO_STORES[0].slug);
-  const [active, setActive] = useState(false); // iframe montado?
-  const [status, setStatus] = useState<Status>("loading");
-  const [attempt, setAttempt] = useState(0);
+  const [active, setActive] = useState(false); // iframe do Hero liberado?
+  const [ready, setReady] = useState(false); // iframe do Hero carregou?
+  const [interacted, setInteracted] = useState(false); // esconde a dica de toque
+  const [modalOpen, setModalOpen] = useState(false);
   // No toque, o iframe só recebe a rolagem depois de um toque explícito,
   // para a página não ficar "presa" dentro da demonstração.
   const [touchUnlocked, setTouchUnlocked] = useState(false);
 
   const src = demoStoreUrl(slug);
+  // Um iframe por vez: com o modal aberto, o do Hero sai e fica o cartaz.
+  const showIframe = active && !modalOpen;
 
   // Carrega sozinho só depois do load da página e quando o celular está
   // perto da tela. Até lá, nenhum byte do storefront é baixado.
@@ -62,142 +69,148 @@ export function DemoPhone({ poster }: DemoPhoneProps) {
     };
   }, [active]);
 
-  // O evento onError de iframe não é confiável: usamos um prazo.
+  // Clique dentro do iframe não chega a esta página; mas a janela perde o
+  // foco para ele. É assim que sabemos que o visitante começou a usar.
   useEffect(() => {
-    if (!active || status !== "loading") return;
-    const timer = window.setTimeout(() => setStatus("failed"), LOAD_TIMEOUT_MS);
-    return () => window.clearTimeout(timer);
-  }, [active, status, slug, attempt]);
+    if (interacted) return;
+    const onBlur = () => {
+      if (document.activeElement?.tagName === "IFRAME") setInteracted(true);
+    };
+    window.addEventListener("blur", onBlur);
+    return () => window.removeEventListener("blur", onBlur);
+  }, [interacted]);
 
   const activate = () => {
     if (!active) setActive(true);
   };
 
   const selectSlug = (next: DemoSlug) => {
-    if (next === slug && active) return;
+    if (next === slug) return;
     setSlug(next);
-    setStatus("loading");
+    setReady(false);
     setActive(true);
   };
 
-  const retry = () => {
-    setStatus("loading");
-    setAttempt((n) => n + 1);
-    setActive(true);
+  const openModal = (event: MouseEvent<HTMLButtonElement>) => {
+    openerRef.current = event.currentTarget;
+    setInteracted(true);
+    setReady(false);
+    setModalOpen(true);
   };
 
-  const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const last = DEMO_STORES.length - 1;
-    let next: number | null = null;
-    if (event.key === "ArrowRight") next = index === last ? 0 : index + 1;
-    if (event.key === "ArrowLeft") next = index === 0 ? last : index - 1;
-    if (event.key === "Home") next = 0;
-    if (event.key === "End") next = last;
-    if (next === null) return;
-
-    event.preventDefault();
-    tabRefs.current[next]?.focus();
-    selectSlug(DEMO_STORES[next].slug);
+  const closeModal = (goToContact: boolean) => {
+    setModalOpen(false);
+    if (goToContact) {
+      // Espera o modal sair (e a rolagem destravar) para descer até o formulário.
+      requestAnimationFrame(() => {
+        document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" });
+        history.replaceState(null, "", "#contato");
+      });
+    } else {
+      openerRef.current?.focus();
+    }
   };
-
-  const showIframe = active && status !== "failed";
 
   return (
     <div
       ref={rootRef}
       className="demo-phone"
       onPointerEnter={activate}
-      onTouchStart={activate}
+      onTouchStart={() => {
+        activate();
+        setInteracted(true);
+      }}
       onFocus={activate}
     >
-      <div className="demo-tabs" role="tablist" aria-label="Escolha a loja de demonstração">
-        {DEMO_STORES.map((store, index) => (
-          <button
-            key={store.slug}
-            ref={(node) => {
-              tabRefs.current[index] = node;
-            }}
-            type="button"
-            role="tab"
-            id={`demo-tab-${store.slug}`}
-            aria-selected={slug === store.slug}
-            aria-controls="demo-panel"
-            tabIndex={slug === store.slug ? 0 : -1}
-            className="demo-tab"
-            onClick={() => selectSlug(store.slug)}
-            onKeyDown={(event) => onTabKeyDown(event, index)}
-          >
-            {store.label}
-          </button>
-        ))}
-      </div>
-
-      <div
-        id="demo-panel"
-        role="tabpanel"
-        aria-labelledby={`demo-tab-${slug}`}
-        className={`phone-card demo-phone-card${touchUnlocked ? " is-unlocked" : ""}`}
-      >
-        <div className="phone-notch"></div>
-
-        <div className="demo-screen">
-          <div className="demo-poster" aria-hidden={status === "ready" ? true : undefined}>
-            {poster}
-          </div>
-
-          {showIframe && (
-            <iframe
-              key={`${slug}-${attempt}`}
-              className={`demo-iframe${status === "ready" ? " is-ready" : ""}`}
-              src={src}
-              title="Demonstração do cardápio digital do Alô Delivery"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              onLoad={() => setStatus("ready")}
-            />
-          )}
-
-          {status !== "ready" && (
-            <div className={`demo-overlay${status === "failed" ? " is-failed" : ""}`}>
-              {status === "failed" ? (
-                <>
-                  <p>Não conseguimos abrir a demonstração aqui.</p>
-                  <a className="btn btn-primary" href={src} target="_blank" rel="noopener">
-                    Abrir demonstração em nova aba ↗
-                  </a>
-                  <button type="button" className="demo-retry" onClick={retry}>
-                    Tentar de novo
-                  </button>
-                </>
-              ) : (
-                <button type="button" className="btn btn-primary" onClick={activate} disabled={active}>
-                  {active ? "Abrindo a loja demo…" : "Experimentar o cardápio"}
-                </button>
-              )}
-            </div>
-          )}
-
-          {status === "ready" && !touchUnlocked && (
-            <button
-              type="button"
-              className="demo-touch-lock"
-              onClick={() => setTouchUnlocked(true)}
-            >
-              <span>Toque para experimentar</span>
-            </button>
-          )}
-        </div>
-      </div>
+      <span className="demo-live">
+        <i className="live-dot" aria-hidden="true"></i>
+        Demonstração ao vivo, experimente
+      </span>
 
       <p className="demo-hint">
-        Experimente de verdade: monte um lanche, tire ingredientes e finalize. É assim que seu cliente vê.
+        Faça um pedido de teste: escolha um item, tire ingredientes e finalize. É assim que seu cliente vê.
       </p>
 
-      {status === "ready" && touchUnlocked && (
-        <button type="button" className="demo-touch-release" onClick={() => setTouchUnlocked(false)}>
-          Voltar a rolar a página
+      <DemoTabs slug={slug} onSelect={selectSlug} idPrefix="hero" panelId="demo-panel" />
+
+      <div className="demo-phone-frame" onPointerEnter={() => setInteracted(true)}>
+        <div
+          id="demo-panel"
+          role="tabpanel"
+          aria-labelledby={`hero-tab-${slug}`}
+          className="phone-card demo-phone-card"
+        >
+          <div className="phone-notch"></div>
+
+          <div className="demo-screen">
+            <div className="demo-poster" aria-hidden={ready ? true : undefined}>
+              {poster}
+            </div>
+
+            {showIframe && (
+              <DemoScreen key={src} src={src} iframeClassName="demo-iframe" onReady={() => setReady(true)} />
+            )}
+
+            {!active && (
+              <div className="demo-overlay">
+                <button type="button" className="btn btn-primary" onClick={activate}>
+                  Experimentar o cardápio
+                </button>
+              </div>
+            )}
+
+            {modalOpen && (
+              <div className="demo-overlay">
+                <span className="demo-loading">Aberta em tela cheia</span>
+              </div>
+            )}
+
+            {!interacted && !modalOpen && (
+              <span className="demo-tap-hint" aria-hidden="true">
+                <i></i>
+              </span>
+            )}
+
+            {ready && showIframe && !touchUnlocked && (
+              <button
+                type="button"
+                className="demo-touch-lock"
+                onClick={() => {
+                  setTouchUnlocked(true);
+                  setInteracted(true);
+                }}
+              >
+                <span>👆 Toque para usar a loja</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          className="demo-expand-icon"
+          aria-label="Abrir demonstração em tela cheia"
+          title="Abrir em tela cheia"
+          onClick={openModal}
+        >
+          <ExpandIcon />
         </button>
-      )}
+      </div>
+
+      <div className="demo-actions">
+        <button type="button" className="demo-fullscreen-btn" onClick={openModal}>
+          <ExpandIcon />
+          Abrir em tela cheia
+        </button>
+
+        {ready && showIframe && touchUnlocked && (
+          <button type="button" className="demo-touch-release" onClick={() => setTouchUnlocked(false)}>
+            Voltar a rolar a página
+          </button>
+        )}
+      </div>
+
+      {modalOpen && <DemoModal slug={slug} onSelect={selectSlug} onClose={closeModal} />}
     </div>
   );
 }

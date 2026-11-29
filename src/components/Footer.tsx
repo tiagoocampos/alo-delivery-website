@@ -4,11 +4,8 @@ export function Footer() {
       <div className="container footer-top">
         <div className="footer-brand">
           <a className="brand" href="#inicio">
-            <img
-    className="alo-delivery-logo"
-    src="/logo.png"
-    alt="Alô Delivery"
-  />
+            {/* O rodapé é escuro nos dois temas: sempre a logo branca. */}
+            <img className="alo-delivery-logo-white" src="/logo-white.png" alt="Alô Delivery" />
           </a>
           <p>Seu delivery. Mais simples. Mais lucrativo.</p>
           <small>Ipê · Rio Grande do Sul</small>

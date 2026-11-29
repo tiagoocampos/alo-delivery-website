@@ -51,6 +51,50 @@
 
   --yellow: var(--color-yellow);
 
+  /* Cores por papel: o modo escuro troca só estes valores (html.dark, abaixo). */
+  --card: #fff;
+  --text-2: #4c5968;
+  --muted-2: #8a93a1;
+  --line-strong: #dce1e8;
+  --blue-text: var(--color-blue);
+  --blue-soft-2: #dceaff;
+  --on-primary: #fff;
+  --header-bg: rgba(255, 255, 255, .9);
+  --hero-end: #fbfdff;
+  --focus: #77a9f4;
+  --danger: #d33;
+  --food-warm: #fff1df;
+  --food-warm-2: #fff4d9;
+  --wa-text: #11793c;
+  --wa-line: #bfe8cf;
+  color-scheme: light
+}
+
+/* Modo escuro: mesma paleta do painel (fundo cinza-azulado, cards um pouco
+   mais claros, bordas sutis). A classe "dark" é posta no <html> pelo script
+   do layout.tsx e pelo ThemeToggle. */
+html.dark {
+  --bg: #0c1422;
+  --soft: #0f1828;
+  --card: #121b2c;
+  --ink: #f2f5fa;
+  --text-2: #c3ccd9;
+  --muted: #9aa6b8;
+  --muted-2: #8794a8;
+  --line: rgba(255, 255, 255, .10);
+  --line-strong: rgba(255, 255, 255, .16);
+  --blue-text: #7aa9f5;
+  --blue-soft: #1c2c46;
+  --blue-soft-2: #22365a;
+  --header-bg: rgba(12, 20, 34, .88);
+  --hero-end: #0c1422;
+  --focus: #7aa9f5;
+  --danger: #f87171;
+  --food-warm: #3a2c1c;
+  --food-warm-2: #3a3119;
+  --wa-text: #4ade80;
+  --wa-line: rgba(74, 222, 128, .35);
+  color-scheme: dark
 }
 
 * {
@@ -66,7 +110,7 @@ html {
 body {
   font-family: var(--font-sans);
   color: var(--ink);
-  background: #fff;
+  background: var(--bg);
   line-height: 1.55;
   overflow-x: hidden
 }
@@ -91,9 +135,9 @@ select {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, .9);
+  background: var(--header-bg);
   backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(231, 234, 240, .7)
+  border-bottom: 1px solid var(--line)
 }
 
 .nav {
@@ -117,7 +161,7 @@ select {
   height: 45px;
   border-radius: 14px;
   background: var(--blue);
-  color: #fff;
+  color: var(--on-primary);
   font: 800 22px/1 var(--font-heading);
   box-shadow: 0 8px 24px rgba(23, 105, 224, .22)
 }
@@ -136,7 +180,7 @@ select {
   align-items: center;
   gap: 34px;
   margin-left: 24px;
-  color: #414856;
+  color: var(--text-2);
   font-size: 14px;
   font-weight: 600
 }
@@ -146,7 +190,7 @@ select {
 }
 
 .desktop-nav a:hover {
-  color: var(--blue)
+  color: var(--blue-text)
 }
 
 /* NOVO: grupo dos botões do header */
@@ -160,7 +204,7 @@ select {
 /* NOVO: botão Acessar painel */
 .nav-panel {
   
-  background: #fff;
+  background: var(--card);
   color: var(--ink);
   border-radius: 999px;
   padding: 14px 19px;
@@ -171,13 +215,13 @@ select {
 
 .nav-panel:hover {
   border-color: var(--blue);
-  color: var(--blue);
+  color: var(--blue-text);
   transform: translateY(-2px)
 }
 
 .nav-cta {
   background: var(--blue);
-  color: #fff;
+  color: var(--on-primary);
   border-radius: 999px;
   padding: 10px 10px;
   font-size: 13px;
@@ -218,9 +262,9 @@ select {
 
 /* NOVO: botão Acessar painel no menu mobile */
 .mobile-panel {
-  color: var(--blue);
+  color: var(--blue-text);
   text-align: center;
-  border: 1px solid #dce1e8 !important;
+  border: 1px solid var(--line-strong) !important;
   border-radius: 10px;
   margin-top: 10px
 }
@@ -229,7 +273,7 @@ select {
   position: relative;
   padding: 82px 0 74px;
   overflow: hidden;
-  background: linear-gradient(180deg, #fff 0%, #fbfdff 100%)
+  background: linear-gradient(180deg, var(--bg) 0%, var(--hero-end) 100%)
 }
 
 .hero:before {
@@ -262,7 +306,7 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: #566070;
+  color: var(--text-2);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.3px;
@@ -271,9 +315,9 @@ select {
 
 .eyebrow {
   padding: 9px 14px;
-  border: 1px solid #dce2ea;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--card);
   letter-spacing: .3px;
   text-transform: none;
   font-size: 12px
@@ -295,7 +339,7 @@ select {
 }
 
 .hero h1 span {
-  color: var(--blue)
+  color: var(--blue-text)
 }
 
 .hero-text {
@@ -328,7 +372,7 @@ select {
 
 .btn-primary {
   background: var(--blue);
-  color: #fff;
+  color: var(--on-primary);
   box-shadow: 0 14px 30px rgba(23, 105, 224, .22)
 }
 
@@ -338,13 +382,13 @@ select {
 }
 
 .btn-secondary {
-  border-color: #dce1e8;
-  background: #fff
+  border-color: var(--line-strong);
+  background: var(--card)
 }
 
 .btn-secondary:hover {
   border-color: var(--blue);
-  color: var(--blue)
+  color: var(--blue-text)
 }
 
 .hero-proof {
@@ -363,8 +407,8 @@ select {
   height: 32px;
   display: grid;
   place-items: center;
-  background: #fff;
-  border: 2px solid #fff;
+  background: var(--card);
+  border: 2px solid var(--card);
   border-radius: 50%;
   box-shadow: 0 3px 12px #0001;
   margin-left: -5px
@@ -404,9 +448,9 @@ select {
   top: 72px;
   width: 610px;
   height: 430px;
-  border: 1px solid #dfe4eb;
+  border: 1px solid var(--line);
   border-radius: 18px;
-  background: #fff;
+  background: var(--card);
   box-shadow: 0 30px 80px rgba(23, 35, 54, .15);
   overflow: hidden;
   transform: perspective(1200px) rotateY(-4deg) rotateX(1deg)
@@ -414,12 +458,12 @@ select {
 
 .window-top {
   height: 55px;
-  border-bottom: 1px solid #e8ebef;
+  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 17px;
-  background: #fff
+  background: var(--card)
 }
 
 .window-brand {
@@ -434,7 +478,7 @@ select {
   height: 25px;
   border-radius: 8px;
   background: var(--blue);
-  color: #fff;
+  color: var(--on-primary);
   display: grid;
   place-items: center;
   font-weight: 800
@@ -442,7 +486,7 @@ select {
 
 .window-status {
   font-size: 9px;
-  color: #4c5968
+  color: var(--text-2)
 }
 
 .window-status i {
@@ -457,13 +501,13 @@ select {
 .dashboard-body {
   display: flex;
   height: calc(100% - 55px);
-  background: #f8fafc
+  background: var(--soft)
 }
 
 .dashboard-sidebar {
   width: 125px;
-  background: #fff;
-  border-right: 1px solid #e8ebef;
+  background: var(--card);
+  border-right: 1px solid var(--line);
   padding: 18px 10px
 }
 
@@ -472,7 +516,7 @@ select {
   padding: 10px;
   border-radius: 8px;
   margin-bottom: 4px;
-  color: #7a8492
+  color: var(--text-2)
 }
 
 .side-item span {
@@ -481,7 +525,7 @@ select {
 
 .side-item.active {
   background: var(--blue-soft);
-  color: var(--blue);
+  color: var(--blue-text);
   font-weight: 800
 }
 
@@ -498,7 +542,7 @@ select {
 
 .dash-heading small {
   font-size: 8px;
-  color: #9098a5
+  color: var(--muted-2)
 }
 
 .dash-heading h3 {
@@ -512,8 +556,8 @@ select {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #dceaff;
-  color: var(--blue);
+  background: var(--blue-soft-2);
+  color: var(--blue-text);
   font-size: 8px;
   font-weight: 800
 }
@@ -526,8 +570,8 @@ select {
 }
 
 .metric {
-  background: #fff;
-  border: 1px solid #e8ebef;
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 12px
 }
@@ -535,7 +579,7 @@ select {
 .metric span,
 .metric small {
   font-size: 7px;
-  color: #8993a1;
+  color: var(--muted-2);
   display: block
 }
 
@@ -558,8 +602,8 @@ select {
 
 .orders-panel,
 .sales-panel {
-  background: #fff;
-  border: 1px solid #e8ebef;
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 13px
 }
@@ -572,7 +616,7 @@ select {
 }
 
 .panel-head span {
-  color: var(--blue);
+  color: var(--blue-text);
   font-size: 8px
 }
 
@@ -582,7 +626,7 @@ select {
   gap: 8px;
   align-items: center;
   padding: 9px 0;
-  border-top: 1px solid #f0f2f5;
+  border-top: 1px solid var(--line);
   font-size: 7px
 }
 
@@ -592,7 +636,7 @@ select {
 }
 
 .order-row small {
-  color: #929aa7
+  color: var(--muted-2)
 }
 
 .order-row b {
@@ -604,7 +648,7 @@ select {
 }
 
 .order-number {
-  color: var(--blue);
+  color: var(--blue-text);
   font-weight: 800
 }
 
@@ -614,7 +658,7 @@ select {
   align-items: flex-end;
   gap: 7px;
   padding: 15px 5px 3px;
-  border-bottom: 1px solid #e9edf2
+  border-bottom: 1px solid var(--line)
 }
 
 .chart div {
@@ -626,7 +670,7 @@ select {
 .chart-labels {
   display: flex;
   justify-content: space-between;
-  color: #9aa3af;
+  color: var(--muted-2);
   font-size: 6px;
   padding-top: 5px
 }
@@ -638,7 +682,7 @@ select {
   width: 245px;
   height: 505px;
   background: #121722;
-  border: 7px solid #fff;
+  border: 7px solid var(--card);
   border-radius: 35px;
   box-shadow: 0 35px 80px rgba(13, 36, 69, .25);
   z-index: 3;
@@ -660,7 +704,7 @@ select {
 
 .phone-content {
   height: 100%;
-  background: #f7f9fc;
+  background: var(--soft);
   overflow: hidden
 }
 
@@ -671,7 +715,7 @@ select {
   justify-content: space-between;
   align-items: center;
   font-size: 9px;
-  background: #fff
+  background: var(--card)
 }
 
 .store-banner {
@@ -700,7 +744,7 @@ select {
   gap: 6px;
   padding: 6px 12px 2px;
   font-size: 6.5px;
-  color: #8993a0
+  color: var(--muted-2)
 }
 
 .status-open {
@@ -721,11 +765,11 @@ select {
 
 .phone-search {
   margin: 8px 9px;
-  background: #fff;
-  border: 1px solid #e5e9ef;
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 9px;
   padding: 10px;
-  color: #8993a0;
+  color: var(--muted-2);
   font-size: 7px
 }
 
@@ -812,17 +856,17 @@ select {
   font-size: 8px;
   font-weight: 800;
   letter-spacing: .4px;
-  color: #1c2530
+  color: var(--ink)
 }
 
 .phone-product {
   margin: 6px 9px;
   padding: 10px;
-  background: #fff;
+  background: var(--card);
   border-radius: 10px;
   display: flex;
   gap: 8px;
-  border: 1px solid #e8ebef
+  border: 1px solid var(--line)
 }
 
 .phone-product > div:not(.product-photo) {
@@ -838,7 +882,7 @@ select {
 
 .phone-product small {
   display: block;
-  color: #8993a0;
+  color: var(--muted-2);
   font-size: 6px;
   line-height: 1.3;
   margin: 3px 0
@@ -853,8 +897,8 @@ select {
   position: absolute;
   top: -4px;
   left: -4px;
-  background: #fff;
-  color: #1c2530;
+  background: var(--card);
+  color: var(--ink);
   font-size: 5px;
   font-weight: 800;
   padding: 2px 5px;
@@ -871,7 +915,7 @@ select {
   height: 16px;
   border-radius: 50%;
   background: var(--blue);
-  color: #fff;
+  color: var(--on-primary);
   display: grid;
   place-items: center;
   font-size: 10px;
@@ -883,7 +927,7 @@ select {
   width: 52px;
   height: 52px;
   border-radius: 9px;
-  background: #fff1df;
+  background: var(--food-warm);
   display: grid;
   place-items: center;
   font-size: 31px;
@@ -891,7 +935,7 @@ select {
 }
 
 .fries {
-  background: #fff4d9
+  background: var(--food-warm-2)
 }
 
 .phone-cart {
@@ -901,7 +945,7 @@ select {
   right: 8px;
   padding: 12px 11px;
   background: var(--blue);
-  color: #fff;
+  color: var(--on-primary);
   border-radius: 10px;
   font-size: 8px;
   box-shadow: 0 10px 20px #1769e055
@@ -914,8 +958,8 @@ select {
 .floating-card {
   position: absolute;
   z-index: 5;
-  background: #fff;
-  border: 1px solid #e7ebf1;
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 13px;
   box-shadow: 0 15px 35px #13243b18;
   padding: 11px 14px;
@@ -937,7 +981,7 @@ select {
 
 .floating-card small {
   display: block;
-  color: #8a93a1;
+  color: var(--muted-2);
   font-size: 7px;
   margin-top: 2px
 }
@@ -953,7 +997,7 @@ select {
 
 .mini-icon.blue {
   background: var(--blue-soft);
-  color: var(--blue)
+  color: var(--blue-text)
 }
 
 .glow {
@@ -970,7 +1014,7 @@ select {
 .logo-strip {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: #fff
+  background: var(--bg)
 }
 
 .logo-row {
@@ -985,13 +1029,13 @@ select {
   font-size: 10px;
   letter-spacing: 1.5px;
   font-weight: 800;
-  color: #8b94a2
+  color: var(--muted-2)
 }
 
 .logo-row > div {
   display: flex;
   gap: 36px;
-  color: #8a93a0;
+  color: var(--muted-2);
   font: 700 14px var(--font-heading)
 }
 
@@ -1005,7 +1049,7 @@ select {
 }
 
 .section-kicker {
-  color: var(--blue);
+  color: var(--blue-text);
   margin-bottom: 15px
 }
 
@@ -1023,7 +1067,7 @@ select {
 .segment-copy h2 span,
 .plans h2 span,
 .contact h2 span {
-  color: var(--blue)
+  color: var(--blue-text)
 }
 
 .narrow-heading p {
@@ -1043,7 +1087,7 @@ select {
   padding: 30px;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: #fff;
+  background: var(--card);
   transition: .25s
 }
 
@@ -1057,7 +1101,7 @@ select {
   height: 42px;
   border-radius: 12px;
   background: var(--blue-soft);
-  color: var(--blue);
+  color: var(--blue-text);
   display: grid;
   place-items: center;
   font-size: 20px;
@@ -1076,7 +1120,7 @@ select {
 }
 
 .features {
-  background: #f7f9fc
+  background: var(--soft)
 }
 
 .feature-intro {
@@ -1106,7 +1150,7 @@ select {
 .feature-card {
   position: relative;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--card);
   border-radius: 22px;
   padding: 32px;
   overflow: hidden;
@@ -1123,7 +1167,7 @@ select {
 
 .feature-number {
   font-size: 10px;
-  color: #9ba4b0;
+  color: var(--muted-2);
   font-weight: 800;
   letter-spacing: 1px
 }
@@ -1151,15 +1195,15 @@ select {
 .feature-copy a {
   display: inline-block;
   margin-top: 23px;
-  color: var(--blue);
+  color: var(--blue-text);
   font-size: 12px;
   font-weight: 800
 }
 
 .mock-menu {
   width: 51%;
-  background: #f7f9fc;
-  border: 1px solid #e2e7ee;
+  background: var(--soft);
+  border: 1px solid var(--line);
   border-radius: 22px;
   padding: 13px;
   align-self: center;
@@ -1197,7 +1241,7 @@ select {
   align-items: center;
   gap: 8px;
   padding: 9px;
-  background: #fff;
+  background: var(--card);
   border-radius: 10px;
   margin-top: 6px
 }
@@ -1218,13 +1262,13 @@ select {
 
 .mock-food small {
   font-size: 7px;
-  color: #8c95a1;
+  color: var(--muted-2);
   margin-top: 2px
 }
 
 .feature-symbol {
   font-size: 29px;
-  color: var(--blue);
+  color: var(--blue-text);
   margin-top: 21px
 }
 
@@ -1236,11 +1280,11 @@ select {
 
 .mini-kanban span {
   font-size: 7px;
-  background: #f6f8fb;
-  border: 1px solid #e6eaf0;
+  background: var(--soft);
+  border: 1px solid var(--line);
   padding: 7px;
   border-radius: 8px;
-  color: #626c7a
+  color: var(--text-2)
 }
 
 .mini-kanban i {
@@ -1300,9 +1344,9 @@ select {
 .chips span {
   font-size: 9px;
   padding: 8px 10px;
-  border: 1px solid #e1e6ed;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fafbfc
+  background: var(--soft)
 }
 
 .campaign-preview {
@@ -1355,7 +1399,7 @@ select {
 }
 
 .how {
-  background: #fff
+  background: var(--bg)
 }
 
 .steps {
@@ -1378,7 +1422,7 @@ select {
 
 .step > span {
   font: 800 12px var(--font-heading);
-  color: var(--blue);
+  color: var(--blue-text);
   background: var(--blue-soft);
   width: 32px;
   height: 32px;
@@ -1399,7 +1443,7 @@ select {
 }
 
 .segments {
-  background: #f7f9fc
+  background: var(--soft)
 }
 
 .segment-wrap {
@@ -1422,7 +1466,7 @@ select {
 }
 
 .segment-list span {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   padding: 11px 14px;
   border-radius: 999px;
@@ -1439,7 +1483,7 @@ select {
 
 .orbit {
   position: absolute;
-  border: 1px dashed #b9d4ff;
+  border: 1px dashed var(--blue-soft-2);
   border-radius: 50%
 }
 
@@ -1454,7 +1498,7 @@ select {
 }
 
 .art-card {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   box-shadow: 0 25px 60px #19345a16
 }
@@ -1479,7 +1523,7 @@ select {
 }
 
 .art-main small {
-  color: var(--blue);
+  color: var(--blue-text);
   font-size: 10px;
   margin-top: -28px
 }
@@ -1510,18 +1554,18 @@ select {
 }
 
 .plans {
-  background: #fff
+  background: var(--bg)
 }
 
 .pricing-card {
   margin-top: 48px;
-  border: 1px solid #dfe5ed;
+  border: 1px solid var(--line);
   border-radius: 25px;
   padding: 45px 50px;
   display: grid;
   grid-template-columns: 1fr 350px;
   gap: 70px;
-  background: linear-gradient(135deg, #fff, #f8fbff);
+  background: linear-gradient(135deg, var(--card), var(--soft));
   box-shadow: 0 20px 55px #1d33590d
 }
 
@@ -1529,7 +1573,7 @@ select {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.3px;
-  color: var(--blue)
+  color: var(--blue-text)
 }
 
 .pricing-card h3 {
@@ -1558,8 +1602,8 @@ select {
 
 .price-box {
   border-radius: 20px;
-  background: #fff;
-  border: 1px solid #dfe5ed;
+  background: var(--card);
+  border: 1px solid var(--line);
   padding: 28px;
   box-shadow: 0 15px 40px #16325c0d
 }
@@ -1588,7 +1632,7 @@ select {
 
 .price-box p {
   font-size: 10px;
-  color: #8a94a2;
+  color: var(--muted-2);
   margin-bottom: 22px
 }
 
@@ -1599,7 +1643,7 @@ select {
 .price-note {
   text-align: center;
   font-size: 10px;
-  color: #9aa2ad;
+  color: var(--muted-2);
   margin-top: 13px
 }
 
@@ -1689,7 +1733,7 @@ select {
 }
 
 .contact {
-  background: #f7f9fc
+  background: var(--soft)
 }
 
 .contact-grid {
@@ -1712,7 +1756,7 @@ select {
 }
 
 .contact-form {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 22px;
   padding: 28px;
@@ -1724,18 +1768,18 @@ select {
 .contact-form label {
   font-size: 10px;
   font-weight: 800;
-  color: #596474
+  color: var(--text-2)
 }
 
 .contact-form input,
 .contact-form select {
   width: 100%;
   margin-top: 7px;
-  border: 1px solid #dde3eb;
+  border: 1px solid var(--line-strong);
   border-radius: 10px;
   padding: 12px 13px;
   outline: none;
-  background: #fff;
+  background: var(--card);
   font-size: 12px;
   color: var(--ink);
   transition: .2s
@@ -1743,7 +1787,7 @@ select {
 
 .contact-form input:focus,
 .contact-form select:focus {
-  border-color: #77a9f4;
+  border-color: var(--focus);
   box-shadow: 0 0 0 3px var(--blue-soft)
 }
 
@@ -1760,12 +1804,12 @@ select {
 .form-feedback {
   min-height: 16px;
   text-align: center;
-  color: var(--blue);
+  color: var(--blue-text);
   font-size: 10px
 }
 
 .form-feedback.is-error {
-  color: #d33
+  color: var(--danger)
 }
 
 footer {
@@ -1943,7 +1987,7 @@ footer {
   .mobile-menu {
     display: none;
     padding: 8px 15px 18px;
-    background: #fff;
+    background: var(--card);
     border-bottom: 1px solid var(--line)
   }
 
@@ -1955,20 +1999,20 @@ footer {
     padding: 12px 0;
     font-size: 13px;
     font-weight: 700;
-    border-bottom: 1px solid #f0f2f5
+    border-bottom: 1px solid var(--line)
   }
 
   .mobile-menu .mobile-panel {
-    color: var(--blue);
+    color: var(--blue-text);
     text-align: center;
-    border: 1px solid #dce1e8 !important;
+    border: 1px solid var(--line-strong) !important;
     border-radius: 10px;
     margin-top: 10px;
   }
 
   .mobile-menu .mobile-cta {
     background: var(--blue);
-    color: #fff;
+    color: var(--on-primary);
     text-align: center;
     border-radius: 10px;
     margin-top: 10px;
@@ -2353,26 +2397,26 @@ footer {
    ========================================================= */
 
 .hero-visual {
-  height: 700px
+  height: 800px
 }
 
 .demo-phone {
   position: absolute;
   left: 0;
-  top: 10px;
+  top: 0;
   z-index: 3;
   width: 300px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px
+  gap: 10px
 }
 
 .demo-tabs {
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 999px;
   box-shadow: 0 10px 25px #13243b12
@@ -2391,7 +2435,7 @@ footer {
 
 .demo-tab[aria-selected="true"] {
   background: var(--blue);
-  color: #fff
+  color: var(--on-primary)
 }
 
 .demo-tab:focus-visible,
@@ -2399,7 +2443,7 @@ footer {
 .demo-retry:focus-visible,
 .demo-touch-lock:focus-visible,
 .demo-touch-release:focus-visible {
-  outline: 3px solid #77a9f4;
+  outline: 3px solid var(--focus);
   outline-offset: 2px
 }
 
@@ -2411,7 +2455,7 @@ footer {
   top: auto;
   flex-shrink: 0;
   width: 300px;
-  height: 600px;
+  height: 560px;
   transform: none
 }
 
@@ -2420,7 +2464,7 @@ footer {
   position: absolute;
   inset: 22px 0 0;
   overflow: hidden;
-  background: #f7f9fc;
+  background: var(--soft);
   border-radius: 0 0 28px 28px
 }
 
@@ -2444,7 +2488,7 @@ footer {
   width: 375px;
   height: calc(100% / var(--demo-scale));
   border: 0;
-  background: #fff;
+  background: var(--card);
   transform: scale(var(--demo-scale));
   transform-origin: 0 0;
   z-index: 1;
@@ -2502,10 +2546,12 @@ footer {
 }
 
 .demo-hint {
-  max-width: 300px;
-  font-size: 12px;
+  max-width: 320px;
+  text-wrap: balance;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--text-2);
   text-align: center
 }
 
@@ -2530,19 +2576,24 @@ footer {
     cursor: pointer
   }
 
+  /* Visual de botão de verdade: fundo cheio, borda clara e alvo grande. */
   .demo-touch-lock span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
     background: var(--blue);
-    color: #fff;
-    font: 800 13px var(--font-sans);
-    padding: 12px 18px;
-    border-radius: 999px;
-    box-shadow: 0 12px 28px rgba(23, 105, 224, .35)
+    color: var(--on-primary);
+    font: 800 14px var(--font-sans);
+    padding: 12px 22px;
+    border: 2px solid rgba(255, 255, 255, .85);
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(23, 105, 224, .45)
   }
 
   .demo-touch-release {
     display: inline-flex;
-    border: 1px solid #dce1e8;
-    background: #fff;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
     color: var(--ink);
     font: 700 12px var(--font-sans);
     padding: 10px 16px;
@@ -2562,12 +2613,12 @@ footer {
 }
 
 .btn-secondary.btn-whatsapp {
-  color: #11793c;
-  border-color: #bfe8cf
+  color: var(--wa-text);
+  border-color: var(--wa-line)
 }
 
 .btn-secondary.btn-whatsapp:hover {
-  color: #0b6a32;
+  color: var(--wa-text);
   border-color: #1fa855
 }
 
@@ -2624,7 +2675,7 @@ footer {
 
 .feature-mini {
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--card);
   border-radius: 18px;
   padding: 22px
 }
@@ -2667,6 +2718,11 @@ footer {
     position: static;
     order: -1;
     width: 100%
+  }
+
+  .demo-phone-frame {
+    width: 100%;
+    max-width: 390px
   }
 
   .phone-card.demo-phone-card {
@@ -2717,5 +2773,518 @@ footer {
 
   .phone-card.demo-phone-card {
     height: 620px
+  }
+}
+
+/* =========================================================
+   DEMONSTRAÇÃO: sinais de "é interativo" e botão de tela cheia
+   ========================================================= */
+
+.demo-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font: 800 12px var(--font-sans)
+}
+
+.live-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #18bf73
+}
+
+.live-dot:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #18bf73;
+  animation: live-pulse 1.6s ease-out infinite
+}
+
+@keyframes live-pulse {
+  from {
+    transform: scale(1);
+    opacity: .7
+  }
+
+  to {
+    transform: scale(2.8);
+    opacity: 0
+  }
+}
+
+.demo-phone-frame {
+  position: relative;
+  flex-shrink: 0
+}
+
+/* Dica de toque: um "dedo" (círculo) que pulsa no meio da tela até o
+   visitante interagir. Não recebe clique: o toque passa para a loja. */
+.demo-tap-hint {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 2;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-radius: 50%;
+  background: rgba(23, 105, 224, .28);
+  border: 3px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 8px 24px rgba(13, 36, 69, .35);
+  pointer-events: none;
+  animation: tap-hint 1.8s ease-in-out infinite
+}
+
+.demo-tap-hint i {
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  background: #fff
+}
+
+@keyframes tap-hint {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(23, 105, 224, .45)
+  }
+
+  50% {
+    transform: scale(.88);
+    box-shadow: 0 0 0 18px rgba(23, 105, 224, 0)
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot:after,
+  .demo-tap-hint {
+    animation: none
+  }
+}
+
+.demo-loading {
+  background: rgba(15, 23, 37, .82);
+  color: #fff;
+  font: 700 13px var(--font-sans);
+  padding: 10px 16px;
+  border-radius: 999px
+}
+
+/* Ícone de expandir no canto do celular (fora da tela, para não cobrir a loja). */
+.demo-expand-icon {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 8px 20px rgba(13, 36, 69, .18);
+  cursor: pointer
+}
+
+.demo-expand-icon svg,
+.demo-fullscreen-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px
+}
+
+.demo-fullscreen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font: 800 13px var(--font-sans);
+  cursor: pointer;
+  transition: .2s
+}
+
+.demo-fullscreen-btn:hover,
+.demo-expand-icon:hover {
+  border-color: var(--blue);
+  color: var(--blue-text)
+}
+
+.demo-expand-icon:focus-visible,
+.demo-fullscreen-btn:focus-visible,
+.demo-modal-close:focus-visible,
+.theme-option:focus-visible,
+.demo-modal .btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px
+}
+
+/* =========================================================
+   DEMONSTRAÇÃO: modal em tela cheia (<dialog>)
+   ========================================================= */
+
+html.modal-open,
+html.modal-open body {
+  overflow: hidden
+}
+
+.demo-modal {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 24px;
+  border: 0;
+  background: transparent;
+  color: #fff
+}
+
+.demo-modal::backdrop {
+  background: rgba(6, 10, 18, .94)
+}
+
+/* Desktop: celular de 390 px de tela no centro, textos ao lado. */
+.demo-modal-layout {
+  height: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(240px, 320px);
+  grid-template-areas:
+    "phone bar"
+    "phone side";
+  grid-template-rows: auto 1fr;
+  justify-content: center;
+  align-content: center;
+  gap: 18px 40px
+}
+
+.demo-modal-bar {
+  grid-area: bar;
+  align-self: end
+}
+
+.demo-modal-close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  font: 800 14px var(--font-sans);
+  cursor: pointer
+}
+
+.demo-modal-close:hover {
+  background: rgba(255, 255, 255, .22)
+}
+
+.demo-modal-phone {
+  grid-area: phone;
+  position: relative;
+  width: 410px;
+  height: min(864px, calc(100dvh - 48px));
+  border: 10px solid #1b2333;
+  border-radius: 46px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5)
+}
+
+.demo-modal-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+  opacity: 0;
+  transition: opacity .3s
+}
+
+.demo-modal-iframe.is-ready {
+  opacity: 1
+}
+
+.demo-modal-side {
+  grid-area: side;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px
+}
+
+.demo-modal-side p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #d7deea
+}
+
+.demo-modal-side .demo-live {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .2);
+  color: #fff
+}
+
+.demo-modal-side .btn {
+  width: 100%
+}
+
+/* =========================================================
+   TEMA: seletor (claro / escuro / automático) e logos
+   ========================================================= */
+
+.theme-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card)
+}
+
+.theme-option {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer
+}
+
+.theme-option svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.theme-option[aria-pressed="true"] {
+  background: var(--blue-soft);
+  color: var(--blue-text)
+}
+
+.mobile-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 700
+}
+
+.mobile-theme .theme-option {
+  width: 44px;
+  height: 44px
+}
+
+/* Logo branca (arte oficial do painel), com o mesmo tamanho visual da azul. */
+.alo-delivery-logo-white {
+  width: 108px;
+  height: auto;
+  display: block
+}
+
+.logo-dark {
+  display: none
+}
+
+html.dark .logo-light {
+  display: none
+}
+
+html.dark .logo-dark {
+  display: block
+}
+
+/* Rodapé já é escuro: no tema escuro, uma borda o separa da página. */
+html.dark footer {
+  border-top: 1px solid var(--line)
+}
+
+/* =========================================================
+   RECURSOS: selo "Novo", cartões novos e grupos do plano
+   ========================================================= */
+
+.badge-new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue-text);
+  font: 800 9px/1.5 var(--font-sans);
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  vertical-align: middle
+}
+
+.feature-new .badge-new {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  margin: 0
+}
+
+.ticket-mini {
+  margin-top: 22px;
+  width: 170px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  background: var(--soft);
+  font: 600 10px/1.7 ui-monospace, Consolas, monospace;
+  display: grid
+}
+
+.ticket-sem {
+  font-weight: 800;
+  color: var(--danger)
+}
+
+.feature-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 30px;
+  margin-top: 27px
+}
+
+.feature-groups h4 {
+  font: 800 12px var(--font-heading);
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--blue-text);
+  margin-bottom: 12px
+}
+
+.pricing-card .feature-groups ul {
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 0
+}
+
+.pricing-card li sup {
+  color: var(--muted)
+}
+
+@media(max-width:760px) {
+  /* No celular o seletor de tema fica dentro do menu. */
+  .theme-toggle-desktop {
+    display: none
+  }
+
+  .hero-visual {
+    height: auto
+  }
+
+  .demo-hint {
+    font-size: 14px
+  }
+
+  .feature-groups {
+    grid-template-columns: 1fr
+  }
+
+  /* Celular: modal ocupa a tela toda, sem moldura, com "Fechar" no topo. */
+  .demo-modal {
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink)
+  }
+
+  .demo-modal-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 0
+  }
+
+  .demo-modal-bar {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--card)
+  }
+
+  .demo-modal-close {
+    position: static;
+    border-color: var(--line-strong);
+    background: var(--soft);
+    color: var(--ink)
+  }
+
+  .demo-modal-close:hover {
+    background: var(--soft)
+  }
+
+  .demo-modal-phone {
+    flex: 1;
+    width: 100%;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none
+  }
+
+  .demo-modal-side {
+    display: none
+  }
+}
+
+/* Desktop: o selo, a dica e as abas ficam acima do celular; o painel
+   ilustrativo desce um pouco para não encostar neles. */
+@media(min-width:761px) {
+  .dashboard-window {
+    top: 190px
+  }
+
+  .card-orders {
+    top: 140px
+  }
+
+  .glow {
+    top: 230px
   }
 }
