@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useActionState, useState } from "react";
@@ -6,6 +5,7 @@ import { useActionState, useState } from "react";
 import { Reveal } from "@/components/Reveal";
 
 import { submitLead, type ContactFormState } from "@/lib/actions";
+import { whatsappLink } from "@/lib/site";
 
 const initialContactFormState: ContactFormState = {
   status: "idle",
@@ -27,33 +27,12 @@ export function ContactSection() {
     initialContactFormState
   );
 
+  // Campos controlados: o React limpa o formulário depois de cada envio,
+  // e assim o visitante não perde o que digitou se der erro.
   const [name, setName] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [businessType, setBusinessType] = useState("");
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    const message = `Olá! Vim pelo Alô Delivery e gostaria de conhecer a plataforma.
-
-Meu nome: ${name}
-Nome do negócio: ${businessName}
-Tipo de negócio: ${businessType}
-Meu WhatsApp: ${whatsapp}`;
-
-    const whatsappLink = `https://wa.me/5554999067417?text=${encodeURIComponent(
-      message
-    )}`;
-
-    // Abre o WhatsApp diretamente a partir do clique do usuário
-    window.open(whatsappLink, "_blank");
-
-    // Continua enviando os dados para o Server Action
-    const formData = new FormData(event.currentTarget);
-
-    formAction(formData);
-  };
 
   return (
     <section className="contact section" id="contato">
@@ -71,84 +50,115 @@ Meu WhatsApp: ${whatsapp}`;
           </p>
         </div>
 
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <label>
-            Seu nome
-
-            <input
-              required
-              type="text"
-              name="name"
-              placeholder="Como podemos te chamar?"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-          </label>
-
-          <label>
-            Nome do negócio
-
-            <input
-              required
-              type="text"
-              name="businessName"
-              placeholder="Ex.: Burger da Serra"
-              value={businessName}
-              onChange={(event) => setBusinessName(event.target.value)}
-            />
-          </label>
-
-          <label>
-            WhatsApp
-
-            <input
-              required
-              type="tel"
-              name="whatsapp"
-              placeholder="(54) 99999-9999"
-              value={whatsapp}
-              onChange={(event) => setWhatsapp(event.target.value)}
-            />
-          </label>
-
-          <label>
-            Tipo de negócio
-
-            <select
-              required
-              name="businessType"
-              value={businessType}
-              onChange={(event) => setBusinessType(event.target.value)}
+        {state.status === "success" ? (
+          <div className="contact-form contact-success" role="status">
+            <strong>Obrigado, {state.name}!</strong>
+            <p>{state.message}</p>
+            <a
+              className="btn btn-primary btn-whatsapp"
+              href={whatsappLink(
+                `Olá! Sou ${state.name}, do ${state.businessName}. Quero conhecer o Alô Delivery.`
+              )}
+              target="_blank"
+              rel="noopener"
             >
-              <option value="">Selecione</option>
+              Falar agora no WhatsApp ↗
+            </a>
+          </div>
+        ) : (
+          <form className="contact-form" action={formAction}>
+            <label>
+              Seu nome
+              <input
+                required
+                type="text"
+                name="name"
+                autoComplete="name"
+                placeholder="Como podemos te chamar?"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
+            </label>
 
-              {BUSINESS_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
-            </select>
-          </label>
+            <label>
+              Nome do negócio
+              <input
+                required
+                type="text"
+                name="businessName"
+                autoComplete="organization"
+                placeholder="Ex.: Burger da Serra"
+                value={businessName}
+                onChange={(event) => setBusinessName(event.target.value)}
+              />
+            </label>
 
-          <button
-            className="btn btn-primary form-submit"
-            type="submit"
-            disabled={pending}
-          >
-            {pending ? "Enviando…" : "Falar com um especialista →"}
-          </button>
+            <label>
+              WhatsApp
+              <input
+                required
+                type="tel"
+                name="whatsapp"
+                autoComplete="tel"
+                placeholder="(54) 99999-9999"
+                value={whatsapp}
+                onChange={(event) => setWhatsapp(event.target.value)}
+              />
+            </label>
 
-          <small
-            className={`form-feedback${
-              state.status === "error" ? " is-error" : ""
-            }`}
-            role="status"
-          >
-            {state.message}
-          </small>
-        </form>
+            <label>
+              Tipo de negócio
+              <select
+                required
+                name="businessType"
+                value={businessType}
+                onChange={(event) => setBusinessType(event.target.value)}
+              >
+                <option value="">Selecione</option>
+
+                {BUSINESS_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {/* Honeypot: invisível para pessoas, robôs costumam preencher. */}
+            <div className="form-honeypot" aria-hidden="true">
+              <label>
+                Site
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+              </label>
+            </div>
+
+            <button
+              className="btn btn-primary form-submit"
+              type="submit"
+              disabled={pending}
+            >
+              {pending ? "Enviando…" : "Falar com um especialista →"}
+            </button>
+
+            <div
+              className={`form-feedback${state.status === "error" ? " is-error" : ""}`}
+              role="status"
+            >
+              {state.message}
+              {state.status === "error" && (
+                <a
+                  className="btn btn-secondary btn-whatsapp form-whatsapp"
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Chamar no WhatsApp ↗
+                </a>
+              )}
+            </div>
+          </form>
+        )}
       </Reveal>
     </section>
   );
 }
-

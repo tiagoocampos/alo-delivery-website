@@ -1,14 +1,17 @@
 import { Reveal } from "@/components/Reveal";
 
+// Só recursos confirmados no código (storefront, backend e painel).
 const FEATURES = [
-  "Cardápio digital com a cara da sua loja",
-  "Gestão de pedidos em tempo real",
+  "Cardápio digital com nome, logo e cores da sua loja",
+  "Pedidos chegando no painel em segundos",
+  "PDV por mesa para o balcão",
+  "Cliente tira ingredientes e escolhe adicionais",
   "Cardápio de pizza com tamanhos, sabores e borda",
-  "Adicionais personalizados por produto",
-  "Notificação automática do status do pedido",
-  "App instalável (PWA) para seus clientes",
-  "Pagamento via Pix direto no checkout",
-  "Clientes e fidelização",
+  "Cadastro do cardápio por foto, com IA",
+  "Notificação no celular quando o status do pedido muda",
+  "App instalável (PWA) com o nome e a logo da loja",
+  "Programa de fidelidade com pontos por pedido",
+  "Pix com a chave da loja ou pagamento na entrega",
 ];
 
 export function Pricing() {
@@ -49,8 +52,9 @@ export function Pricing() {
         </div>
       </Reveal>
       <p className="price-note">
-        * No plano gratuito, alguns recursos ficam indisponíveis, como personalização visual, notificação de
-        status do pedido, app instalável e novos pontos de fidelidade.
+        * No plano gratuito ficam indisponíveis: logo, banner e favicon da loja, acompanhamento do status
+        do pedido pelo cliente (e o aviso no celular), app instalável, novos pontos de fidelidade, PDV por
+        mesa e cadastro do cardápio com IA.
       </p>
     </section>
   );

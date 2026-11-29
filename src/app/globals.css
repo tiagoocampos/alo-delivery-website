@@ -2347,3 +2347,375 @@ footer {
 
 }
 
+
+/* =========================================================
+   DEMONSTRAÇÃO: celular com a loja demo (iframe) no Hero
+   ========================================================= */
+
+.hero-visual {
+  height: 700px
+}
+
+.demo-phone {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  z-index: 3;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px
+}
+
+.demo-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 10px 25px #13243b12
+}
+
+.demo-tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 700 12px var(--font-sans);
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: .2s
+}
+
+.demo-tab[aria-selected="true"] {
+  background: var(--blue);
+  color: #fff
+}
+
+.demo-tab:focus-visible,
+.demo-overlay .btn:focus-visible,
+.demo-retry:focus-visible,
+.demo-touch-lock:focus-visible,
+.demo-touch-release:focus-visible {
+  outline: 3px solid #77a9f4;
+  outline-offset: 2px
+}
+
+/* Moldura: reaproveita .phone-card, sem rotação (o iframe é interativo). */
+.phone-card.demo-phone-card {
+  --demo-scale: .762;
+  position: relative;
+  left: auto;
+  top: auto;
+  flex-shrink: 0;
+  width: 300px;
+  height: 600px;
+  transform: none
+}
+
+/* Tela começa abaixo do notch, para não cobrir o topo da loja. */
+.demo-screen {
+  position: absolute;
+  inset: 22px 0 0;
+  overflow: hidden;
+  background: #f7f9fc;
+  border-radius: 0 0 28px 28px
+}
+
+/* z-index cria um contexto próprio: nada do cartaz passa por cima do iframe. */
+.demo-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden
+}
+
+.demo-poster .phone-content {
+  height: 100%
+}
+
+/* No desktop o storefront é desenhado a 375 px (largura de celular) e reduzido. */
+.demo-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 375px;
+  height: calc(100% / var(--demo-scale));
+  border: 0;
+  background: #fff;
+  transform: scale(var(--demo-scale));
+  transform-origin: 0 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity .3s
+}
+
+.demo-iframe.is-ready {
+  opacity: 1
+}
+
+.demo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 24px 16px 36px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(to top, rgba(15, 23, 37, .78), rgba(15, 23, 37, 0) 55%)
+}
+
+.demo-overlay.is-failed {
+  justify-content: center;
+  background: rgba(15, 23, 37, .86)
+}
+
+.demo-overlay p {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4
+}
+
+.demo-overlay .btn {
+  padding: 13px 18px;
+  font-size: 13px
+}
+
+.demo-overlay .btn:disabled {
+  opacity: .85;
+  cursor: progress
+}
+
+.demo-retry {
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 700 12px var(--font-sans);
+  text-decoration: underline;
+  cursor: pointer
+}
+
+.demo-hint {
+  max-width: 300px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center
+}
+
+/* Toque: cobertura transparente até o primeiro toque, para a rolagem da
+   página nunca ficar presa dentro do iframe. Mouse não precisa disso. */
+.demo-touch-lock,
+.demo-touch-release {
+  display: none
+}
+
+@media (pointer: coarse) {
+  .demo-touch-lock {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 28px;
+    border: 0;
+    background: transparent;
+    cursor: pointer
+  }
+
+  .demo-touch-lock span {
+    background: var(--blue);
+    color: #fff;
+    font: 800 13px var(--font-sans);
+    padding: 12px 18px;
+    border-radius: 999px;
+    box-shadow: 0 12px 28px rgba(23, 105, 224, .35)
+  }
+
+  .demo-touch-release {
+    display: inline-flex;
+    border: 1px solid #dce1e8;
+    background: #fff;
+    color: var(--ink);
+    font: 700 12px var(--font-sans);
+    padding: 10px 16px;
+    border-radius: 999px;
+    cursor: pointer
+  }
+}
+
+/* Botões de WhatsApp */
+.btn-primary.btn-whatsapp {
+  background: #1fa855;
+  box-shadow: 0 14px 30px rgba(31, 168, 85, .22)
+}
+
+.btn-primary.btn-whatsapp:hover {
+  background: #178a45
+}
+
+.btn-secondary.btn-whatsapp {
+  color: #11793c;
+  border-color: #bfe8cf
+}
+
+.btn-secondary.btn-whatsapp:hover {
+  color: #0b6a32;
+  border-color: #1fa855
+}
+
+/* Formulário: honeypot, erro com WhatsApp e sucesso */
+.form-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden
+}
+
+.form-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px
+}
+
+.form-whatsapp {
+  padding: 12px 18px;
+  font-size: 13px
+}
+
+.contact-success {
+  align-content: center;
+  justify-items: center;
+  text-align: center
+}
+
+.contact-success strong {
+  font: 800 22px var(--font-heading)
+}
+
+.contact-success p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6
+}
+
+/* Recursos */
+.feature-wide {
+  grid-column: 1 / -1
+}
+
+.feature-mini-grid {
+  list-style: none;
+  padding: 0;
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px
+}
+
+.feature-mini {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px
+}
+
+.feature-mini-icon {
+  font-size: 22px
+}
+
+.feature-mini h3 {
+  font: 800 15px/1.3 var(--font-heading);
+  margin: 12px 0 8px
+}
+
+.feature-mini p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted)
+}
+
+@media(max-width:1000px) {
+  .demo-phone {
+    left: 5%
+  }
+
+  .feature-mini-grid {
+    grid-template-columns: 1fr 1fr
+  }
+}
+
+@media(max-width:760px) {
+  .hero-visual {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 40px
+  }
+
+  .demo-phone {
+    position: static;
+    order: -1;
+    width: 100%
+  }
+
+  .phone-card.demo-phone-card {
+    --demo-scale: 1;
+    width: 100%;
+    max-width: 390px;
+    height: 640px;
+    border-width: 5px;
+    border-radius: 30px
+  }
+
+  .demo-screen {
+    inset: 20px 0 0;
+    border-radius: 0 0 24px 24px
+  }
+
+  /* No celular o storefront usa a largura real da tela, sem redução. */
+  .demo-iframe {
+    width: 100%;
+    height: 100%;
+    transform: none
+  }
+
+  .demo-hint {
+    max-width: 390px
+  }
+
+  .dashboard-window {
+    position: relative;
+    top: 0;
+    right: 0
+  }
+
+  .card-orders,
+  .glow {
+    display: none
+  }
+
+  .feature-mini-grid {
+    grid-template-columns: 1fr
+  }
+}
+
+@media(max-width:420px) {
+  .hero-visual {
+    height: auto
+  }
+
+  .phone-card.demo-phone-card {
+    height: 620px
+  }
+}

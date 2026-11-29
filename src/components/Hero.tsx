@@ -1,4 +1,70 @@
+import { DemoPhone } from "@/components/DemoPhone";
 import { Reveal } from "@/components/Reveal";
+import { whatsappLink } from "@/lib/site";
+
+const phonePoster = (
+  <div className="phone-content">
+    <div className="phone-head">
+      <span>☰</span>
+      <div className="phone-head-store">
+        <span className="phone-head-avatar">🍔</span>
+        <strong>Alô Burger</strong>
+      </div>
+      <div className="phone-head-actions">
+        <span>☀</span>
+        <span>🛒</span>
+      </div>
+    </div>
+
+    <div className="store-banner"></div>
+
+    <div className="store-status">
+      <span className="status-open">
+        <i></i> Aberto agora
+      </span>
+      <span>· Abre às 08:00</span>
+      <span>· Entrega grátis</span>
+    </div>
+
+    <div className="phone-search">⌕ &nbsp; Buscar no cardápio</div>
+
+    <div className="store-categories">
+      <div className="category-card cat-burger">
+        <span className="category-icon">🍔</span>
+        <div className="category-info">
+          <strong>Hambúrgueres</strong>
+          <small>2 itens</small>
+        </div>
+      </div>
+      <div className="category-card cat-pizza">
+        <span className="category-icon">🍕</span>
+        <div className="category-info">
+          <strong>Pizzas</strong>
+          <small>1 item</small>
+        </div>
+      </div>
+    </div>
+
+    <div className="menu-section-title">MAIS PEDIDOS</div>
+
+    <div className="phone-product">
+      <div className="product-photo">
+        <div className="food-img">🍔</div>
+        <span className="badge-tag">Mais pedido</span>
+        <i className="add-btn">+</i>
+      </div>
+      <div>
+        <strong>Duplo Cheddar</strong>
+        <small>Dois blends, dobro de cheddar e molho especial</small>
+        <b>R$ 32,90</b>
+      </div>
+    </div>
+
+    <div className="phone-cart">
+      🛒 &nbsp; 2 itens <strong>R$ 65,80 →</strong>
+    </div>
+  </div>
+);
 
 export function Hero() {
   return (
@@ -19,8 +85,9 @@ export function Hero() {
           </h1>
 
           <p className="hero-text">
-            Cardápio digital, gestão de pedidos, clientes e muito mais em uma
-            plataforma feita para deixar seu negócio mais organizado e vender mais.
+            Cardápio digital com a cara da sua loja, pedidos chegando no painel em
+            segundos e PDV por mesa para o balcão. Seu cliente monta o pedido,
+            tira o que não quer e acompanha tudo pelo celular.
           </p>
 
           <div className="hero-actions">
@@ -28,9 +95,14 @@ export function Hero() {
               Quero conhecer
               <span>→</span>
             </a>
-            <a className="btn btn-secondary" href="#recursos">
-              Conhecer a plataforma
-              <span>↓</span>
+            <a
+              className="btn btn-secondary btn-whatsapp"
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener"
+            >
+              Falar no WhatsApp
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
 
@@ -82,7 +154,7 @@ export function Hero() {
                   ☷ <span>Cardápio</span>
                 </div>
                 <div className="side-item">
-                  ♙ <span>Clientes</span>
+                  ▤ <span>PDV</span>
                 </div>
                 <div className="side-item">
                   ✎ <span>Personalização</span>
@@ -180,70 +252,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="phone-card">
-            <div className="phone-notch"></div>
-            <div className="phone-content">
-              <div className="phone-head">
-                <span>☰</span>
-                <div className="phone-head-store">
-                  <span className="phone-head-avatar">🍔</span>
-                  <strong>Alô Burger</strong>
-                </div>
-                <div className="phone-head-actions">
-                  <span>☀</span>
-                  <span>🛒</span>
-                </div>
-              </div>
-
-              <div className="store-banner"></div>
-
-              <div className="store-status">
-                <span className="status-open">
-                  <i></i> Aberto agora
-                </span>
-                <span>· Abre às 08:00</span>
-                <span>· Entrega grátis</span>
-              </div>
-
-              <div className="phone-search">⌕ &nbsp; Buscar no cardápio</div>
-
-              <div className="store-categories">
-                <div className="category-card cat-burger">
-                  <span className="category-icon">🍔</span>
-                  <div className="category-info">
-                    <strong>Hambúrgueres</strong>
-                    <small>2 itens</small>
-                  </div>
-                </div>
-                <div className="category-card cat-pizza">
-                  <span className="category-icon">🍕</span>
-                  <div className="category-info">
-                    <strong>Pizzas</strong>
-                    <small>1 item</small>
-                  </div>
-                </div>
-              </div>
-
-              <div className="menu-section-title">MAIS PEDIDOS</div>
-
-              <div className="phone-product">
-                <div className="product-photo">
-                  <div className="food-img">🍔</div>
-                  <span className="badge-tag">Mais pedido</span>
-                  <i className="add-btn">+</i>
-                </div>
-                <div>
-                  <strong>Duplo Cheddar</strong>
-                  <small>Dois blends, dobro de cheddar e molho especial</small>
-                  <b>R$ 32,90</b>
-                </div>
-              </div>
-
-              <div className="phone-cart">
-                🛒 &nbsp; 2 itens <strong>R$ 65,80 →</strong>
-              </div>
-            </div>
-          </div>
+          <DemoPhone poster={phonePoster} />
         </Reveal>
       </div>
     </section>

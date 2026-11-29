@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Alô Delivery — landing page
 
-## Getting Started
+Landing page do Alô Delivery (Next.js 16, React 19, Tailwind 4, TypeScript).
 
-First, run the development server:
+## Rodando localmente
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env   # preencha os valores
+npm run dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Antes de publicar:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Variáveis de ambiente
 
-## Learn More
+| Variável | Onde é usada | Observação |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | metadata, Open Graph, sitemap | URL pública da landing |
+| `NEXT_PUBLIC_STOREFRONT_URL` | iframe da loja demo no Hero | ex.: `https://alo-delivery.vercel.app` |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | botões "Falar no WhatsApp" | só dígitos, com DDI e DDD |
+| `ALO_API_URL` | server action `submitLead` | **só servidor** |
+| `LANDING_API_KEY` | header `x-landing-key` enviado ao backend | **só servidor**, mesmo valor do backend |
 
-To learn more about Next.js, take a look at the following resources:
+As variáveis `NEXT_PUBLIC_*` entram no bundle do navegador no momento do build:
+depois de mudar alguma delas na Vercel, faça um novo deploy.
+`ALO_API_URL` e `LANDING_API_KEY` nunca devem ter o prefixo `NEXT_PUBLIC_`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Como funciona
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Demonstração no Hero** (`src/components/DemoPhone.tsx`): mostra um celular desenhado em CSS
+  e só carrega o iframe da loja demo (`/demo-hamburgueria?demo=1` ou `/demo-pizzaria?demo=1`)
+  depois do `load` da página com o celular perto da tela, ou quando o visitante passa o mouse,
+  toca ou foca nele. Se a loja não carregar em 8 s, aparece o link para abrir em nova aba.
+  O storefront precisa permitir o domínio da landing no `frame-ancestors`
+  (`storefront/vercel.json` no repositório `alo-delivery`).
+- **Leads** (`src/lib/actions.ts`): o formulário valida com Zod e envia para
+  `${ALO_API_URL}/public/leads`. Se o backend falhar, o visitante vê o erro com o botão de
+  WhatsApp; nunca aparece "sucesso" sem o lead ter sido gravado. O campo escondido `website`
+  é um honeypot contra robôs.

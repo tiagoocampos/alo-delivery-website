@@ -6,8 +6,8 @@ export function LogoStrip() {
         <div>
           <b>Cardápio Digital</b>
           <b>Pedidos</b>
-          <b>Clientes</b>
-          <b>Marketing</b>
+          <b>PDV</b>
+          <b>Fidelidade</b>
           <b>Gestão</b>
         </div>
       </div>

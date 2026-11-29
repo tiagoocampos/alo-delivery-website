@@ -4,7 +4,7 @@ const STEPS = [
   {
     number: "01",
     title: "Crie sua loja",
-    text: "Configure nome, logo, cores, categorias e produtos.",
+    text: "Configure nome e logo e cadastre o cardápio, até por foto. As cores seguem a sua logo.",
   },
   {
     number: "02",
@@ -19,7 +19,7 @@ const STEPS = [
   {
     number: "04",
     title: "Venda mais",
-    text: "Use dados, promoções e fidelização para aumentar suas vendas.",
+    text: "Acompanhe o faturamento no painel e traga o cliente de volta com a fidelidade.",
   },
 ];
 
