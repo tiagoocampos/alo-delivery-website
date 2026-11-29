@@ -934,10 +934,6 @@ select {
   flex: none
 }
 
-.fries {
-  background: var(--food-warm-2)
-}
-
 .phone-cart {
   position: absolute;
   bottom: 8px;
@@ -1198,72 +1194,6 @@ select {
   color: var(--blue-text);
   font-size: 12px;
   font-weight: 800
-}
-
-.mock-menu {
-  width: 51%;
-  background: var(--soft);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 13px;
-  align-self: center;
-  box-shadow: 0 25px 50px #11213c15;
-  transform: rotate(2deg)
-}
-
-.mock-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 9px;
-  font-weight: 800;
-  padding: 4px 3px 10px
-}
-
-.mock-cover {
-  height: 125px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #1e6fe8, #8ab8ff);
-  position: relative;
-  overflow: hidden
-}
-
-.mock-cover:after {
-  content: "🍔";
-  font-size: 100px;
-  position: absolute;
-  right: 18px;
-  bottom: -13px;
-  transform: rotate(-8deg)
-}
-
-.mock-food {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px;
-  background: var(--card);
-  border-radius: 10px;
-  margin-top: 6px
-}
-
-.mock-food > div:not(.product-photo) {
-  flex: 1;
-  min-width: 0
-}
-
-.mock-food b,
-.mock-food small {
-  display: block
-}
-
-.mock-food b {
-  font-size: 8px
-}
-
-.mock-food small {
-  font-size: 7px;
-  color: var(--muted-2);
-  margin-top: 2px
 }
 
 .feature-symbol {
@@ -2262,11 +2192,6 @@ footer {
     width: 100%
   }
 
-  .mock-menu {
-    width: 82%;
-    margin: 25px auto 0
-  }
-
   .feature-wide {
     grid-column: auto;
     display: block
@@ -2383,10 +2308,6 @@ footer {
 
   .feature-large {
     min-height: 580px
-  }
-
-  .mock-menu {
-    width: 90%
   }
 
 }
@@ -3286,5 +3207,78 @@ html.dark footer {
 
   .glow {
     top: 230px
+  }
+}
+
+/* =========================================================
+   RECURSOS: prints reais das lojas demo em "Seu próprio cardápio digital"
+   Reaproveita a moldura .phone-card do Hero, mas sem a posição dele.
+   ========================================================= */
+
+.showcase-phones {
+  position: relative;
+  width: 51%;
+  min-height: 560px;
+  align-self: center
+}
+
+.phone-card.showcase-phone {
+  position: absolute;
+  height: auto;
+  padding-top: 20px; /* faixa do notch: o print começa abaixo dele */
+  border-width: 6px
+}
+
+.showcase-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0 0 26px 26px
+}
+
+/* No escuro, a moldura fica um pouco mais clara que o cartão para aparecer. */
+html.dark .phone-card.showcase-phone {
+  border-color: #2b3851
+}
+
+/* Pizzaria atrás, inclinada; hamburgueria na frente. */
+.phone-card.showcase-back {
+  top: 0;
+  left: 0;
+  width: 200px;
+  z-index: 1;
+  transform: rotate(-6deg);
+  opacity: .92
+}
+
+.phone-card.showcase-front {
+  top: 34px;
+  left: auto;
+  right: 0;
+  width: 220px;
+  z-index: 2;
+  transform: rotate(2deg)
+}
+
+@media(max-width:760px) {
+  .showcase-phones {
+    width: 100%;
+    max-width: 300px;
+    min-height: 540px;
+    margin: 28px auto 0
+  }
+}
+
+@media(max-width:420px) {
+  .phone-card.showcase-back {
+    width: 180px
+  }
+
+  .phone-card.showcase-front {
+    width: 205px
+  }
+
+  .showcase-phones {
+    min-height: 500px
   }
 }

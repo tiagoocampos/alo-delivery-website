@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { Reveal } from "@/components/Reveal";
 
 // Só recursos confirmados no código do storefront, backend e painel.
@@ -69,56 +71,29 @@ export function FeaturesSection() {
             <p>Uma loja online com o nome, a logo e as cores da sua empresa, pronta para seus clientes comprarem pelo celular.</p>
             <a href="#contato">Quero meu cardápio →</a>
           </div>
-          <div className="mock-menu">
-            <div className="mock-top">
-              <span>Alô Burger</span>
-              <small>🛒 2</small>
+          {/* Prints reais das lojas de demonstração (refaça com scripts/capturar-prints.mjs). */}
+          <div className="showcase-phones">
+            <div className="phone-card showcase-phone showcase-back">
+              <div className="phone-notch"></div>
+              <Image
+                src="/demo/pizzaria.webp"
+                width={780}
+                height={1688}
+                sizes="200px"
+                loading="lazy"
+                alt="Loja de demonstração de pizzaria no celular, com cores e logo próprios"
+              />
             </div>
-            <div className="mock-cover"></div>
-            <div className="store-status">
-              <span className="status-open">
-                <i></i> Aberto agora
-              </span>
-              <span>· Abre às 08:00</span>
-              <span>· Entrega grátis</span>
-            </div>
-            <div className="store-categories">
-              <div className="category-card cat-burger">
-                <span className="category-icon">🍔</span>
-                <div className="category-info">
-                  <strong>Hambúrgueres</strong>
-                  <small>2 itens</small>
-                </div>
-              </div>
-              <div className="category-card cat-pizza">
-                <span className="category-icon">🍕</span>
-                <div className="category-info">
-                  <strong>Pizzas</strong>
-                  <small>1 item</small>
-                </div>
-              </div>
-            </div>
-            <div className="menu-section-title">MAIS PEDIDOS</div>
-            <div className="mock-food">
-              <div className="product-photo">
-                <div className="food-img">🍔</div>
-                <span className="badge-tag">Mais pedido</span>
-                <i className="add-btn">+</i>
-              </div>
-              <div>
-                <b>Alô Bacon</b>
-                <small>R$ 32,90</small>
-              </div>
-            </div>
-            <div className="mock-food">
-              <div className="product-photo">
-                <div className="food-img fries">🍟</div>
-                <i className="add-btn">+</i>
-              </div>
-              <div>
-                <b>Fritas Cheddar</b>
-                <small>R$ 19,90</small>
-              </div>
+            <div className="phone-card showcase-phone showcase-front">
+              <div className="phone-notch"></div>
+              <Image
+                src="/demo/hamburgueria.webp"
+                width={780}
+                height={1688}
+                sizes="220px"
+                loading="lazy"
+                alt="Loja de demonstração Alô Burger no celular, com logo, banner e cardápio"
+              />
             </div>
           </div>
         </Reveal>
