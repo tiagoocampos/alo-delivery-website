@@ -87,7 +87,7 @@ export function ContactSection() {
                 type="text"
                 name="businessName"
                 autoComplete="organization"
-                placeholder="Ex.: Burger da Serra"
+                placeholder="Ex.: Burger do Zé"
                 value={businessName}
                 onChange={(event) => setBusinessName(event.target.value)}
               />

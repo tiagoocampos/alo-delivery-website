@@ -19,14 +19,16 @@ const jakarta = Plus_Jakarta_Sans({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-const title = "Alô Delivery — Seu delivery, do seu jeito.";
+const title = "Alô Delivery | Sistema de delivery com cardápio digital e PDV";
 const description =
-  "Alô Delivery — plataforma de delivery para restaurantes, lanchonetes e negócios de alimentação em Ipê, RS.";
+  "Cardápio digital com a cara da sua loja, pedidos no painel em segundos, PDV por mesa e comanda na impressora térmica. Teste grátis por 30 dias.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
+  // Endereço oficial da página (resolvido com o metadataBase acima).
+  alternates: { canonical: "/" },
   openGraph: {
     title,
     description,
@@ -42,18 +44,27 @@ export const metadata: Metadata = {
   },
 };
 
+// Dados estruturados para o Google: a empresa e o software online (Brasil todo).
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Alô Delivery",
-  description,
-  url: siteUrl,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Ipê",
-    addressRegion: "RS",
-    addressCountry: "BR",
-  },
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Alô Delivery",
+      url: siteUrl,
+      logo: `${siteUrl}/logo.png`,
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "Alô Delivery",
+      url: siteUrl,
+      description,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      areaServed: { "@type": "Country", name: "Brasil" },
+      inLanguage: "pt-BR",
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

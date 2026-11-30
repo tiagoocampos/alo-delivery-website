@@ -5,20 +5,20 @@ export function LocalSection() {
     <section className="local section">
       <Reveal as="div" className="container local-card">
         <div>
-          <span className="section-kicker">Criado em Ipê, RS</span>
+          <span className="section-kicker">Feito no Brasil</span>
           <h2>
-            Tecnologia local para <span>negócios locais.</span>
+            Tecnologia simples para o seu <span>delivery crescer.</span>
           </h2>
           <p>
-            O Alô Delivery nasce em Ipê, na Serra Gaúcha, com a ideia de tornar a tecnologia mais
-            acessível para quem empreende na região.
+            O Alô Delivery nasceu para tornar a tecnologia acessível a quem empreende com delivery, em
+            qualquer cidade do Brasil.
           </p>
         </div>
         <div className="local-badge">
-          <strong>Ipê</strong>
-          <span>RIO GRANDE DO SUL</span>
+          <strong>Brasil</strong>
+          <span>100% ONLINE</span>
           <i>•</i>
-          <small>feito por aqui, pensado para crescer</small>
+          <small>feito para crescer com a sua loja</small>
         </div>
       </Reveal>
     </section>

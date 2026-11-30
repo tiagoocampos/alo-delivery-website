@@ -8,7 +8,7 @@ export function Footer() {
             <img className="alo-delivery-logo-white" src="/logo-white.png" alt="Alô Delivery" />
           </a>
           <p>Seu delivery. Mais simples. Mais lucrativo.</p>
-          <small>Ipê · Rio Grande do Sul</small>
+          <small>Brasil</small>
         </div>
         <div className="footer-links">
           <div>
@@ -26,7 +26,7 @@ export function Footer() {
       </div>
       <div className="container footer-bottom">
         <span>© 2026 Alô Delivery. Todos os direitos reservados.</span>
-        <span>Feito em Ipê, RS 💙</span>
+        <span>Feito no Brasil 💙</span>
       </div>
     </footer>
   );
