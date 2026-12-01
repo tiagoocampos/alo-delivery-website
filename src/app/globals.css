@@ -3282,3 +3282,75 @@ html.dark .phone-card.showcase-phone {
     min-height: 500px
   }
 }
+
+/* =========================================================
+   QUEM ESTÁ POR TRÁS (Creator.tsx)
+   ========================================================= */
+
+.creator {
+  padding-bottom: 30px
+}
+
+.creator-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 50px;
+  align-items: center;
+  max-width: 900px;
+  padding: 44px 50px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--card)
+}
+
+/* Foto quadrada exibida redonda, com um anel na cor da marca
+   (o espaço entre foto e anel usa a cor do cartão, nos dois temas). */
+.creator-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 0 0 4px var(--card), 0 0 0 7px var(--blue)
+}
+
+.creator h2 {
+  font: 800 clamp(30px, 3.6vw, 44px)/1.1 var(--font-heading);
+  letter-spacing: -2px;
+  margin-bottom: 16px
+}
+
+.creator h2 span {
+  color: var(--blue-text)
+}
+
+.creator p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  max-width: 560px
+}
+
+.creator .btn {
+  min-height: 48px
+}
+
+@media(max-width:760px) {
+  .creator-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 24px;
+    padding: 32px 22px;
+    text-align: center
+  }
+
+  .creator-photo {
+    width: 130px;
+    height: 130px
+  }
+
+  .creator .btn {
+    width: 100%
+  }
+}

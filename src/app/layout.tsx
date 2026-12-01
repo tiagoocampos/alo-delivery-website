@@ -53,6 +53,14 @@ const jsonLd = {
       name: "Alô Delivery",
       url: siteUrl,
       logo: `${siteUrl}/logo.png`,
+      founder: {
+        "@type": "Person",
+        name: "Tiago Campos da Silva",
+        sameAs: [
+          "https://www.linkedin.com/in/tiagocamposdasilva",
+          "https://github.com/tiagoocampos",
+        ],
+      },
     },
     {
       "@type": "SoftwareApplication",

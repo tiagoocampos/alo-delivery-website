@@ -7,6 +7,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { Segments } from "@/components/Segments";
 import { Pricing } from "@/components/Pricing";
 import { LocalSection } from "@/components/LocalSection";
+import { Creator } from "@/components/Creator";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 
@@ -23,6 +24,7 @@ export default function Home() {
         <Segments />
         <Pricing />
         <LocalSection />
+        <Creator />
         <ContactSection />
       </main>
       <Footer />

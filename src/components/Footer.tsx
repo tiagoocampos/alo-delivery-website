@@ -21,6 +21,12 @@ export function Footer() {
             <strong>Empresa</strong>
             <a href="#segmentos">Segmentos</a>
             <a href="#contato">Contato</a>
+            <a href="https://www.linkedin.com/in/tiagocamposdasilva" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a href="https://github.com/tiagoocampos" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
           </div>
         </div>
       </div>
